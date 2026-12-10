@@ -491,7 +491,7 @@ void ROBOT_SAFETY_TYPE::setSafetyState() {
     if (anomalies.emergency_stop_triggered.load(std::memory_order_relaxed) || 
         anomalies.fungo_pressed.load(std::memory_order_relaxed) ||
         anomalies.nodes_detached) {
-        safety_state = SafetyState::EMERGENCY_STOP;
+        safety_state = SafetyState::DAMPING;
     }else if (recovery_virtual_joint_limit.anyActive() || recovery_virtual_joint_limit.isDampAllLatched()) {
         safety_state = SafetyState::VIRTUAL_ENDSTOP_ENFORCING;
     }else if (anomalies.lost_references.load(std::memory_order_relaxed)) {
